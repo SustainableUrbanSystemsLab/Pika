@@ -1,7 +1,7 @@
 # Pika DC / AC workflow
 
 PV Weather → PV Energy Calculator Weather input.
-PV Candidate Layout → PV Energy Calculator Candidate Layout input.
+PV Candidate Layout → PV Energy Calculator PV Layout input.
 Select PV Panel Module Specifications → both PV Energy Calculator and PV Electrical Config.
 Select Inverter → PV Electrical Config → PV AC Calculator Electrical Config input.
 PV Energy Calculator DC Results → PV AC Calculator DC Results input.
@@ -10,7 +10,7 @@ PV Energy Calculator Solar Exposure Results → PV Exposure Map.
 
 Hourly display outputs use MM/dd HH:mm in EPW local standard time, at interval start. Numeric outputs remain available separately. DC and AC power are W; total/monthly energy are kWh. Monthly labels include year.
 
-AC uses one independent inverter per panel, PVWatts part-load efficiency, rated-AC clipping, DC wiring loss and AC wiring loss. The loss ledger starts with DC Results (after soiling). It does not model batteries, string topology, household demand, export or cell-level mismatch. AC means inverter output after specified AC wiring loss, not household self-consumption.
+AC uses explicit panel-to-MPPT-to-inverter assignments with one panel per independent MPPT, PVWatts part-load efficiency, per-physical-inverter rated-AC clipping, DC wiring loss and AC wiring loss. See [the current layout/inverter workflow](LAYOUT_INVERTER_WORKFLOW.md). The loss ledger starts with DC Results (after soiling). It does not model batteries, string topology, household demand, export or cell-level mismatch. AC means inverter output after specified AC wiring loss, not household self-consumption.
 
 Additional Context supports meshes, Breps, surfaces, extrusions, SubD and document-resolved blocks. Curves and points are ignored with warnings. Vegetation meshes are opaque. Existing irradiance assumptions remain: direct-beam ray shading, isotropic diffuse sky and ground without obstruction factors.
 

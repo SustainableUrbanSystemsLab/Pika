@@ -1,0 +1,1 @@
+using System;using Grasshopper.Kernel;namespace PlugInSolar {public sealed class LegacyOriginalPanelSelectorComponent:SelectPvPanelComponent {public override Guid ComponentGuid=>new Guid("a442f374-5e0d-4674-94dc-d3101f20130e");public override GH_Exposure Exposure=>GH_Exposure.hidden;protected override bool CapacityInput=>false;}}

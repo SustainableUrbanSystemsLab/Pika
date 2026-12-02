@@ -10,9 +10,9 @@ using Rhino.Geometry;
 namespace PlugInSolar {
 public sealed class PvCandidateLayoutComponent : GH_Component {
     bool flip;double rotation;
-    public PvCandidateLayoutComponent():base("PV Candidate Layout","PV Candidate","Generate a geometrically feasible candidate layout. Solar Exposure evaluates shading next. Uses the selected surface normal; reverse it in the component menu when needed. Required inputs: Panel Template and Mounting Surface.","Pika","01 Geometry"){}
+    public PvCandidateLayoutComponent():base("Pika PV Candidate Layout","PV Candidate","Generate a geometrically feasible candidate layout. Solar Exposure evaluates shading next. Uses the selected surface normal; reverse it in the component menu when needed. Required inputs: Panel Template and Mounting Surface.","Pika", "02 Geometry"){}
     public override Guid ComponentGuid=>new Guid("0f9e4421-f274-42e6-822e-9eb9b9a1d503");
-    protected override Bitmap Icon=>Assets.Icon("panel_orientation");
+    protected override Bitmap Icon=>Assets.Icon("02_Pika_PV_Candidate_Layout");
     protected override void RegisterInputParams(GH_InputParamManager p){
         p.AddGenericParameter("Panel Template","Template","PV Geometry Generator → Panel Template. Contains panel geometry and front frame.",GH_ParamAccess.item);
         p.AddBrepParameter("Mounting Surface","S","One selected planar face, including any modeled holes. Verify its outward direction in the preview.",GH_ParamAccess.item);

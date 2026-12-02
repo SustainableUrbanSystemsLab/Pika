@@ -51,8 +51,12 @@ public static class GeometryChecks {
         Reject(1,1,.03,Plane.WorldXY,UnitSystem.Meters,.04,"sub-tolerance dimension rejected");
         var component = new PvGeometryGeneratorComponent();
         using(var doc=new Grasshopper.Kernel.GH_Document()) {
-            doc.Enabled=true; Grasshopper.Kernel.GH_Document.EnableSolutions=true; doc.AddObject(component,false); component.ExpireSolution(false); doc.NewSolution(true);
-            Check(!component.RuntimeMessages(Grasshopper.Kernel.GH_RuntimeMessageLevel.Error).GetEnumerator().MoveNext(),"component default solve has no errors");
+            doc.Enabled=true; Grasshopper.Kernel.GH_Document.EnableSolutions=true; doc.AddObject(component,false);
+            var dimensions=new Grasshopper.Kernel.Parameters.Param_GenericObject();
+            dimensions.PersistentData.Append(new PvPanelDimensionsData(new PvPanelDimensions{Model="Geometry test",WidthM=1.1,HeightM=1.7,ThicknessM=.035}));
+            doc.AddObject(dimensions,false);component.Params.Input[0].AddSource(dimensions);
+            component.ExpireSolution(false);doc.NewSolution(true);
+            Check(!component.RuntimeMessages(Grasshopper.Kernel.GH_RuntimeMessageLevel.Error).GetEnumerator().MoveNext(),"component solves with required dimensions");
             for(int i=0;i<4;i++) Check(component.Params.Output[i].VolatileDataCount==1,"component output " + i);
         }
         return passed.Count + " checks passed\n" + string.Join("\n",passed);

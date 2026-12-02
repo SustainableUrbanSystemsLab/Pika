@@ -1,0 +1,10 @@
+let passed=[];function check(v,label){if(!v)throw Error(label);passed.push(label)}
+active=1;setup(false);$('purpose').value='ratios';chooseDefaults();$('resolution').value='total';render();check(aggregate(source(),source().Metrics.find(x=>x.Key==='ss'),indices(source()))===30,'ratio uses sums, not hourly mean');check(currentRows[0][1]===30,'table and summary agree');
+$('start').value='2018-01-01';$('end').value='2018-01-01';$('hstart').value=0;$('hend').value=1;render();check(indices(source()).length===1,'date/hour filter');check(aggregate(source(),source().Metrics.find(x=>x.Key==='ss'),indices(source()))===100,'selected-hour ratio');
+active=0;setup(false);$('purpose').value='distribution';render();check(chartSpec.series[0].values.reduce((a,b)=>a+b,0)===240,'distribution retains all 240 panels');check(chartSpec.labels.length<=20,'distribution avoids hundreds of bars');extremes(false);check(chartSpec.series.length===5,'bottom-five selection');check(currentRows.length===240,'table retains all panels');
+$('purpose').value='trend';chooseDefaults();render();$('scenario').value='Original';$('pin').click();const original=pins[0].result.PanelPowerW[0][0];source().PanelPowerW[0][0]=123;check(pins[0].result.PanelPowerW[0][0]===original,'pinned snapshot independent');source().PanelPowerW[0][0]=original;
+check(pikaExport('png').content.startsWith('data:image/png;base64,'),'PNG rendered');check(pikaExport('csv').content.includes('Selected period'),'CSV metadata');const session=pikaSession();pikaLoadSession(JSON.parse(JSON.stringify(session)));check(pins.length===1,'comparison session roundtrip');
+active=2;setup(false);check($('resolution').options.length===2,'bill only monthly or total');check(source().Metrics.some(m=>m.Key==='export_credit'),'bill breakdown included');
+active=3;setup(false);check(source().Times[0]==='2018-01-01T00:00:00-05:00','profile interval-start convention');
+active=1;setup(false);$('purpose').value='flows';chooseDefaults();$('resolution').value='hour';pickDay(0);render();
+return JSON.stringify({passed:passed.length,checks:passed,png:pikaExport('png').content,csv:pikaExport('csv').content});

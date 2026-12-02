@@ -20,6 +20,9 @@ public class PvModuleSpecs {
     public string SourceUrl { get; set; }
     public string Revision { get; set; }
     public double PowerW { get; set; }
+    public double RemainingCapacityPct {get;set;}=100;
+    public double EffectivePowerW=>PowerW*RemainingCapacityPct/100;
+    public double CalculateDcPower(double poa,double cellTemperature,double soilingPct)=>Math.Max(0,EffectivePowerW*poa*(1-soilingPct/100)/1000*(1+GammaPmaxPctPerC/100*(cellTemperature-25)));
     public double EfficiencyPct { get; set; }
     public double GammaPmaxPctPerC { get; set; }
     public double Vmp { get; set; }
@@ -27,6 +30,7 @@ public class PvModuleSpecs {
     public double Voc { get; set; }
     public double Isc { get; set; }
     public void Validate() {
+        PvSeries.Check(RemainingCapacityPct,"Remaining Capacity (%)",0,100);
         foreach(double v in new[]{PowerW,EfficiencyPct,Vmp,Imp,Voc,Isc})
             if(!PvPanelCatalog.Finite(v)||v<=0)throw new ArgumentException("Module power, efficiency, voltages, and currents must be finite and positive.");
         if(EfficiencyPct>100)throw new ArgumentException("Module efficiency must be at most 100 percent.");
@@ -61,7 +65,7 @@ public class PvModuleSpecsData : PvJsonData<PvModuleSpecs> {
     public override string TypeName=>"PV Module Specifications";
     public override string TypeDescription=>"STC electrical specifications; efficiency and temperature coefficient in percent units";
     public override IGH_Goo Duplicate()=>new PvModuleSpecsData(Data);
-    public override string ToString() {if(!IsValid)return "Invalid PV specifications";var d=Data;return $"{d.Model}: {d.PowerW} Wp, {d.EfficiencyPct}%, Pmax coefficient {d.GammaPmaxPctPerC}%/°C; Vmp {d.Vmp} V, Imp {d.Imp} A, Voc {d.Voc} V, Isc {d.Isc} A";}
+    public override string ToString() {if(!IsValid)return "Invalid PV specifications";var d=Data;return $"{d.Model}: {d.PowerW} Wp original, {d.RemainingCapacityPct}% remaining ({d.EffectivePowerW} Wp effective), {d.EfficiencyPct}%, Pmax coefficient {d.GammaPmaxPctPerC}%/°C; Vmp {d.Vmp} V, Imp {d.Imp} A, Voc {d.Voc} V, Isc {d.Isc} A";}
 }
 public static class PvPanelCatalog {
     public const string Source="https://static.trinasolar.com/sites/default/files/Datasheet_Vertex%20S%2B_NEG9R.28_EN_2024_C_web.pdf";

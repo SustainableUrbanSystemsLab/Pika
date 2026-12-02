@@ -1,0 +1,3 @@
+config_id,version,state,name,scope,export_mode,export_limit_kw,control_basis,billing_method,import_rate,export_rate,fixed_charge_before,fixed_charge_after,basis,effective_from,effective_to,source,reviewed_date,uploaded_date,scenario_date
+ga-research-zero,1,GA,Georgia research - controlled zero export,User-defined research scenario; NOT Georgia legislation,zero_export,,assumed,flat_buy_sell,,,,,user_assumption,,,Pika scenario template; enter your own pricing assumptions,,2026-11-16,
+ga-research-export,1,GA,Georgia research - unrestricted export,User-defined research scenario; NOT utility approval,unrestricted,,unknown,flat_buy_sell,,,,,user_assumption,,,Pika scenario template; export permission and compensation are assumptions,,2026-11-16,
