@@ -43,9 +43,9 @@ public sealed class PvElectricityComponent : GH_Component {
     public override GH_Exposure Exposure => GH_Exposure.hidden;
 
     public PvElectricityComponent():base("PV Electricity","PV Electricity","Convert per-panel shaded solar exposure to module DC and array AC using PVWatts and a Faiman temperature approximation. No shared-string/bypass-diode model. Required inputs: Solar Exposure and Module Specifications.","Pika","02 Performance"){}
-    public override Guid ComponentGuid=>new Guid("bfef72c5-358b-4cc4-a49f-52de21512405");protected override Bitmap Icon=>Assets.Icon("pv_power");
+    public override Guid ComponentGuid=>new Guid("bfef72c5-358b-4cc4-a49f-52de21512405");protected override Bitmap Icon=>Assets.Icon("03_Pika_PV_DC_Energy");
     protected override void RegisterInputParams(GH_InputParamManager p){
-        p.AddGenericParameter("Solar Exposure","Exposure","PV Solar Exposure → Exposure.",GH_ParamAccess.item);p.AddGenericParameter("Module Specifications","Specs","Select PV Panel → Specs. One identical product per layout.",GH_ParamAccess.item);
+        p.AddGenericParameter("Solar Exposure","Exposure","PV Solar Exposure → Exposure.",GH_ParamAccess.item);p.AddGenericParameter("Module Specifications","Module Specs","Select PV Panel → Specs. One identical product per layout.",GH_ParamAccess.item);
         p.AddNumberParameter("Array AC Rating","AC W","Total common-inverter AC limit, W. Zero sets it equal to total module DC nameplate power. Independent module MPP approximation; no shared strings.",GH_ParamAccess.item,0);
         p.AddNumberParameter("Other DC Losses","Loss%","Percent reduction after modeled shading, 0–100. Default zero; add explicitly justified non-shading losses.",GH_ParamAccess.item,0);
         p.AddNumberParameter("Fallback Air Temperature","Temp","Used only if Weather has no temp_air column, °C.",GH_ParamAccess.item,20);
@@ -62,7 +62,7 @@ public sealed class PvElectricityComponent : GH_Component {
         p.AddNumberParameter("Panel DC Energy","Panel kWh","Per-panel estimated DC energy over period, kWh.",GH_ParamAccess.list);p.AddTextParameter("Months","Months","Local year-month keys; partial months remain partial.",GH_ParamAccess.list);p.AddNumberParameter("Monthly AC Energy","Month kWh","AC kWh aligned with Months.",GH_ParamAccess.list);
         p.AddNumberParameter("Specific Yield","Yield","Period AC kWh per installed DC kWp.",GH_ParamAccess.item);p.AddTextParameter("Panel IDs","IDs","Identifiers matching panel DC branches.",GH_ParamAccess.list);p.AddTextParameter("Timestamps","Time","Timezone-aware interval midpoints matching power outputs.",GH_ParamAccess.list);p.AddTextParameter("Report","Report","Electrical/thermal assumptions and limitations.",GH_ParamAccess.item);
     }
-    protected override void SolveInstance(IGH_DataAccess da){try{
+    protected override void SolveInstance(IGH_DataAccess da){ PikaPortNames.Refresh(this);try{
         IGH_Goo exposure=null,specs=null;var v=new[]{0d,0d,20d,1d,25d,6.84};if(!da.GetData(0,ref exposure)||!da.GetData(1,ref specs))return;for(int i=0;i<v.Length;i++)if(!da.GetData(i+2,ref v[i]))return;
         var e=PvPanelCatalog.Unwrap<PvExposureData>(exposure).Data;var s=PvPanelCatalog.Unwrap<PvModuleSpecsData>(specs).Data;
         for(int k=0;k<2;k++){var items=new System.Collections.Generic.List<IGH_Goo>();da.GetDataList(8+k,items);if(items.Count==0)continue;var a=PvWeatherAdapter.Numbers(items,out var hoy,out var unit);double[] selected;

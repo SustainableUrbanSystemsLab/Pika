@@ -14,7 +14,6 @@ VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$PROJECT")"
 rm -rf "$STAGE"
 "$SOLAR_DOTNET" build "$PROJECT" --configuration Release --output "$STAGE" -p:Version="$VERSION" -p:UseSharedCompilation=false -p:DebugType=none
 cp "$SOLAR_ROOT/yak/manifest.yml" "$SOLAR_ROOT/yak/icon.png" "$STAGE/"
-cp -R "$SOLAR_ROOT/examples" "$STAGE/examples"
 (cd "$STAGE" && "$YAK" build --platform mac --version "$VERSION")
 ls -l "$STAGE"/*.yak
 echo 'Built only. Publish with docs/RELEASING.md once the package name is final.'

@@ -1,20 +1,16 @@
 using System;
 using System.Drawing;
+using System.Linq;
+using System.Collections.Generic;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Types;
 namespace PlugInSolar {
 public sealed class PvElectricalConfigComponent:GH_Component {
- public PvElectricalConfigComponent():base("PV Electrical Config","PV Config","Configure one inverter per module and check STC voltage and operating current. Required inputs: Module Specifications and Inverter Specifications.","Pika","01 Inputs"){}
- public override Guid ComponentGuid=>new Guid("50765ccb-9b5c-4a9d-80e2-158fa1b5f88a");
- protected override Bitmap Icon=>Assets.Icon("pv_power");
- protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("Module Specifications","Specs","Select PV Panel output.",GH_ParamAccess.item);p.AddGenericParameter("Inverter Specifications","Inverter","Select Inverter output. One inverter per module.",GH_ParamAccess.item);}
- protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Electrical Config","Config","Validated module-level topology and inverter ratings.",GH_ParamAccess.item);p.AddTextParameter("Validation","Report","Checks performed and remaining design checks.",GH_ParamAccess.item);}
- protected override void SolveInstance(IGH_DataAccess da){try{IGH_Goo module=null,inverter=null;if(!da.GetData(0,ref module)||!da.GetData(1,ref inverter))return;
-var m=PvPanelCatalog.Unwrap<PvModuleSpecsData>(module).Data;
-var inv=PvPanelCatalog.Unwrap<PvInverterData>(inverter).Data;
-PvInverterValidation.Check(m,inv);
-da.SetData(0,new PvElectricalData(new PvElectricalSettings{Inverter=inv,PanelsPerInverter=1}));
-da.SetData(1,"STC checks passed. One independent inverter per module. Cold Voc, hot Vmp, startup voltage and short-circuit limits require additional manufacturer data before installation.");
-}catch(Exception e){foreach(var output in Params.Output)output.ClearData();AddRuntimeMessage(GH_RuntimeMessageLevel.Error,e.Message);}}
+ public PvElectricalConfigComponent():base("Pika PV Electrical Config","PV Config","Assign every panel exactly once to a physical inverter and independent MPPT. Empty Connection Map auto-assigns one panel per channel. Only microinverter independent single-panel inputs are simulated. Series/parallel maps are checked for obvious STC violations but are not supported for energy calculation. Partial occupancy and unknown manufacturer conditions remain explicit assumptions.","Pika", "03 PV Generation"){}
+ public override Guid ComponentGuid=>new Guid("57f5cf37-e40b-42f0-8580-9ac3b5a280bb");
+ protected override Bitmap Icon=>Assets.Icon("03_Pika_PV_Electrical_Config");
+ protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("PV Layout","Layout","Candidate, selected or snapshot layout: provides exact panel IDs and count. Use the same panels as DC Results supplied to the AC calculator.",GH_ParamAccess.item);p.AddGenericParameter("Module Specifications","Module Specs","Electrical specifications of all panels in this layout; must match the DC simulation module.",GH_ParamAccess.item);p.AddGenericParameter("Inverter Specifications","Inverter Specs","Select Inverter output; continuous AC rating is per physical inverter, not per panel.",GH_ParamAccess.item);int i=p.AddTextParameter("Connection Map","Map","Optional rows: INV01 | 1 | S1 | PanelID. Fields: inverter ID | one-based MPPT number | string ID | comma-separated series panel IDs. Repeated inverter/MPPT rows mean parallel strings. Multi-panel channels are validation-only and rejected for simulation. Empty auto-assigns one panel per MPPT in layout order.",GH_ParamAccess.list);p[i].Optional=true;}
+ protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Electrical Config","Config","Structured assignment and inverter specifications. Connect to PV AC Calculator with matching DC Results.",GH_ParamAccess.item);p.AddTextParameter("Connection Summary","Connections","Readable panel → string → MPPT → inverter mapping; not a cable-routing or installation drawing.",GH_ParamAccess.list);p.AddTextParameter("Inverter Summary","Inverters","Physical inverter count × rating per inverter = total nameplate AC capacity. Numeric specifications remain in Electrical Config.",GH_ParamAccess.item);p.AddTextParameter("Validation Report","Report","STC checks, missing specifications and simulation assumptions. Failed maps produce errors and no usable Electrical Config.",GH_ParamAccess.item);}
+ protected override void SolveInstance(IGH_DataAccess da){ PikaPortNames.Refresh(this);foreach(var o in Params.Output)o.ClearData();try{IGH_Goo l=null,m=null,i=null;if(!da.GetData(0,ref l)||!da.GetData(1,ref m)||!da.GetData(2,ref i))return;var layout=PvPanelCatalog.Unwrap<PvCandidateLayoutData>(l);var rows=new List<string>();da.GetDataList(3,rows);var c=PvInverterValidation.Configure(layout.Value.Layout.Ids.ToArray(),PvPanelCatalog.Unwrap<PvModuleSpecsData>(m).Data,PvPanelCatalog.Unwrap<PvInverterData>(i).Data,rows);int count=c.Connections.Select(x=>x.InverterId).Distinct().Count();da.SetData(0,new PvElectricalData(c));da.SetDataList(1,c.Connections.Select(x=>$"{string.Join(",",x.PanelIds)} → {x.StringId} → MPPT {x.Mppt} → {x.InverterId}"));da.SetData(2,FormattableString.Invariant($"{count} inverters × {c.Inverter.AcPowerW:0.###} W = {count*c.Inverter.AcPowerW:0.###} W AC"));da.SetData(3,c.ValidationNote);Message=count+" inverters";}catch(Exception e){Message=null;da.SetData(3,e.Message);AddRuntimeMessage(GH_RuntimeMessageLevel.Error,e.Message);}}
 }
 }

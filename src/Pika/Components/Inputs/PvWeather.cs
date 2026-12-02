@@ -7,6 +7,7 @@ using Grasshopper.Kernel.Types;
 
 namespace PlugInSolar {
 public sealed class PvWeather {
+    public string Source { get; set; }
     public string[] Timestamps { get; set; }
     public double[] Dni { get; set; }
     public double[] Dhi { get; set; }
@@ -47,9 +48,9 @@ public sealed class PvWeatherComponent : GH_Component {
     string cacheKey;
     PvWeatherData cached;
 
-    public PvWeatherComponent():base("PV Weather","Weather","Extracts and organizes hourly EPW weather data for PV analysis over the selected period. Required input: EPW.","Pika","01 Inputs") {}
+    public PvWeatherComponent():base("Pika Weather","Weather","Extracts and organizes hourly EPW weather data for PV analysis over the selected period. Required input: EPW.","Pika", "01 Inputs") {}
     public override Guid ComponentGuid=>new Guid("a835f8e0-8612-42e7-bcea-ff62bac60716");
-    protected override Bitmap Icon=>Assets.Icon("sun_position");
+    protected override Bitmap Icon=>Assets.Icon("01_Pika_Weather");
 
     protected override void RegisterInputParams(GH_InputParamManager p) {
         p.AddTextParameter("EPW","EPW","Local EPW file path or direct HTTP(S) download URL.",GH_ParamAccess.item);
@@ -76,6 +77,7 @@ public sealed class PvWeatherComponent : GH_Component {
                 using var response=JsonDocument.Parse(PythonBridge.RunPython(request));
                 if(response.RootElement.TryGetProperty("error",out var error))throw new ArgumentException(error.GetString());
                 var weather=JsonSerializer.Deserialize<PvWeather>(response.RootElement.GetProperty("outputs")[0].GetRawText());
+                weather.Source=source;
                 cached=new PvWeatherData(weather);
                 cacheKey=key;
             }

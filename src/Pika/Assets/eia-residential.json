@@ -1,0 +1,318 @@
+{
+  "RetrievedUtc": "2026-11-18T04:03:24.441551+00:00",
+  "Source": "https://api.eia.gov/v2/electricity/retail-sales/",
+  "Prices": [
+    {
+      "State": "AK",
+      "StateName": "Alaska",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.29410000000000003
+    },
+    {
+      "State": "AL",
+      "StateName": "Alabama",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.16329999999999997
+    },
+    {
+      "State": "AR",
+      "StateName": "Arkansas",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1437
+    },
+    {
+      "State": "AZ",
+      "StateName": "Arizona",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1505
+    },
+    {
+      "State": "CA",
+      "StateName": "California",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2975
+    },
+    {
+      "State": "CO",
+      "StateName": "Colorado",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.17170000000000002
+    },
+    {
+      "State": "CT",
+      "StateName": "Connecticut",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2451
+    },
+    {
+      "State": "DC",
+      "StateName": "District of Columbia",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.25980000000000003
+    },
+    {
+      "State": "DE",
+      "StateName": "Delaware",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.187
+    },
+    {
+      "State": "FL",
+      "StateName": "Florida",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1499
+    },
+    {
+      "State": "GA",
+      "StateName": "Georgia",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.159
+    },
+    {
+      "State": "HI",
+      "StateName": "Hawaii",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.4718
+    },
+    {
+      "State": "IA",
+      "StateName": "Iowa",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.17059999999999997
+    },
+    {
+      "State": "ID",
+      "StateName": "Idaho",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.13369999999999999
+    },
+    {
+      "State": "IL",
+      "StateName": "Illinois",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1932
+    },
+    {
+      "State": "IN",
+      "StateName": "Indiana",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1702
+    },
+    {
+      "State": "KS",
+      "StateName": "Kansas",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1547
+    },
+    {
+      "State": "KY",
+      "StateName": "Kentucky",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.138
+    },
+    {
+      "State": "LA",
+      "StateName": "Louisiana",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.12869999999999998
+    },
+    {
+      "State": "MA",
+      "StateName": "Massachusetts",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.3048
+    },
+    {
+      "State": "MD",
+      "StateName": "Maryland",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.214
+    },
+    {
+      "State": "ME",
+      "StateName": "Maine",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.3211
+    },
+    {
+      "State": "MI",
+      "StateName": "Michigan",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2299
+    },
+    {
+      "State": "MN",
+      "StateName": "Minnesota",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.172
+    },
+    {
+      "State": "MO",
+      "StateName": "Missouri",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1602
+    },
+    {
+      "State": "MS",
+      "StateName": "Mississippi",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.14429999999999998
+    },
+    {
+      "State": "MT",
+      "StateName": "Montana",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1557
+    },
+    {
+      "State": "NC",
+      "StateName": "North Carolina",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1495
+    },
+    {
+      "State": "ND",
+      "StateName": "North Dakota",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1331
+    },
+    {
+      "State": "NE",
+      "StateName": "Nebraska",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1354
+    },
+    {
+      "State": "NH",
+      "StateName": "New Hampshire",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2764
+    },
+    {
+      "State": "NJ",
+      "StateName": "New Jersey",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.24609999999999999
+    },
+    {
+      "State": "NM",
+      "StateName": "New Mexico",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.16510000000000002
+    },
+    {
+      "State": "NV",
+      "StateName": "Nevada",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1272
+    },
+    {
+      "State": "NY",
+      "StateName": "New York",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2865
+    },
+    {
+      "State": "OH",
+      "StateName": "Ohio",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1938
+    },
+    {
+      "State": "OK",
+      "StateName": "Oklahoma",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1482
+    },
+    {
+      "State": "OR",
+      "StateName": "Oregon",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1592
+    },
+    {
+      "State": "PA",
+      "StateName": "Pennsylvania",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2177
+    },
+    {
+      "State": "RI",
+      "StateName": "Rhode Island",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2818
+    },
+    {
+      "State": "SC",
+      "StateName": "South Carolina",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1576
+    },
+    {
+      "State": "SD",
+      "StateName": "South Dakota",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1515
+    },
+    {
+      "State": "TN",
+      "StateName": "Tennessee",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.13419999999999999
+    },
+    {
+      "State": "TX",
+      "StateName": "Texas",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1591
+    },
+    {
+      "State": "US",
+      "StateName": "U.S. Total",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1816
+    },
+    {
+      "State": "UT",
+      "StateName": "Utah",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1331
+    },
+    {
+      "State": "VA",
+      "StateName": "Virginia",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1764
+    },
+    {
+      "State": "VT",
+      "StateName": "Vermont",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.2384
+    },
+    {
+      "State": "WA",
+      "StateName": "Washington",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1463
+    },
+    {
+      "State": "WI",
+      "StateName": "Wisconsin",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1941
+    },
+    {
+      "State": "WV",
+      "StateName": "West Virginia",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.1631
+    },
+    {
+      "State": "WY",
+      "StateName": "Wyoming",
+      "Period": "2026-08",
+      "UsdPerKwh": 0.14429999999999998
+    }
+  ]
+}

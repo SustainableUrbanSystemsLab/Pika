@@ -1,3 +1,5 @@
+> **Legacy workflow:** This page describes the older sky-patch components retained for existing GH files. The current PV Weather → PV Energy Calculator workflow does not use Radiance or Ladybug. See [the current README](../README.md).
+
 # Solar exposure v2 — weather preparation, calculation, visualization
 
 This update separates three responsibilities:
@@ -94,7 +96,7 @@ PV Electricity accepts both legacy exposure packages and the new Results package
 
 The compact current exposure component retains its existing development GUID. The obsolete exposure component has been removed from the current source/build; old definitions using that version require migration. A complete external backup was made before cleanup.
 
-The new example `examples/solar/Solar_Workflow.gh` uses explicitly labeled synthetic hourly data and is not an annual production forecast. Only the current geometry and solar examples remain in the repository; obsolete definitions are in the external backup. Restart Rhino after installation to load new toolbar types.
+The earlier `Solar_Workflow.gh` example used the legacy components and has been removed; insert the *PV Generation · through DC* template from **Pika Templates** instead. Obsolete definitions are in the external backup. Restart Rhino after installation to load new toolbar types.
 
 ## Verification after repository cleanup
 

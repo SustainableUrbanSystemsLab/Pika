@@ -6,17 +6,26 @@ using Grasshopper.Kernel.Types;
 
 namespace PlugInSolar {
     public sealed class PvDcResult {
+        public string WeatherSource { get; set; }
         public string[] PanelIds { get; set; }
         public string[] IntervalStarts { get; set; }
         public double StepHours { get; set; }
+        public double[] SolarElevation { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public double[][] PanelPowerW { get; set; }
         public PvModuleSpecs Module { get; set; }
         public double SoilingPct { get; set; }
+        public string LayoutSignature { get; set; }
+        public string SelectionNote { get; set; }
 
         public void Validate() {
             if (Module == null) throw new ArgumentException("DC Results is missing module specifications.");
             Module.Validate();
             PvSeries.ValidateTime(IntervalStarts, StepHours);
+            if(SolarElevation!=null)PvSeries.Array(SolarElevation,IntervalStarts.Length,"Solar elevation",-90,90);
+            if(Latitude.HasValue)PvSeries.Check(Latitude.Value,"Latitude",-90,90);
+            if(Longitude.HasValue)PvSeries.Check(Longitude.Value,"Longitude",-180,180);
             PvSeries.Check(SoilingPct, "DC soiling", 0, 100);
             if (PanelIds == null || PanelIds.Length == 0 || PanelIds.Distinct().Count() != PanelIds.Length ||
                 PanelPowerW == null || PanelPowerW.Length != PanelIds.Length)
@@ -39,9 +48,13 @@ namespace PlugInSolar {
     }
 
     public sealed class PvAcResult {
+        public string WeatherSource { get; set; }
         public string[] PanelIds { get; set; }
         public string[] IntervalStarts { get; set; }
         public double StepHours { get; set; }
+        public double[] SolarElevation { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public double[][] PanelPowerW { get; set; }
         public double[] ArrayPowerW { get; set; }
         public string[] Months { get; set; }
@@ -55,6 +68,9 @@ namespace PlugInSolar {
 
         public void Validate() {
             PvSeries.ValidateTime(IntervalStarts, StepHours);
+            if(SolarElevation!=null)PvSeries.Array(SolarElevation,IntervalStarts.Length,"Solar elevation",-90,90);
+            if(Latitude.HasValue)PvSeries.Check(Latitude.Value,"Latitude",-90,90);
+            if(Longitude.HasValue)PvSeries.Check(Longitude.Value,"Longitude",-180,180);
             if (PanelIds == null || PanelIds.Length == 0 || PanelIds.Distinct().Count() != PanelIds.Length ||
                 PanelPowerW == null || PanelPowerW.Length != PanelIds.Length)
                 throw new ArgumentException("AC panel branches do not match panel IDs.");

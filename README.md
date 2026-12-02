@@ -1,68 +1,93 @@
-# Plug-In Solar
+# Pika
 
-Rhino 8 / Grasshopper components for generating and evaluating building-mounted PV layouts.
+[![Yak Release](https://github.com/SustainableUrbanSystemsLab/Pika/actions/workflows/yak-release.yml/badge.svg?branch=pre-release)](https://github.com/SustainableUrbanSystemsLab/Pika/actions/workflows/yak-release.yml)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fyak.rhino3d.com%2Fpackages%2FPika&query=%24.version&label=version&color=blue)](https://github.com/SustainableUrbanSystemsLab/Pika/releases)
+[![Yak](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fyak.rhino3d.com%2Fpackages%2FPika&query=%24.version&suffix=%20&logo=Rhinoceros&label=Yak)](https://rhinopackages.github.io/?search=Pika&sort=2&p=Pika)
+[![Yak beta](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fyak.rhino3d.com%2Fversions%2FPika&search=%22version%22%3A%22%28%5B%5E%22%5D*-%5B%5E%22%5D*%29%22&replace=%241&logo=Rhinoceros&label=Yak%20beta&color=orange)](https://rhinopackages.github.io/?search=Pika&sort=2&p=Pika)
+[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fyak.rhino3d.com%2Fpackages%2FPika&query=%24.download_count&label=downloads&color=brightgreen)](https://yak.rhino3d.com/packages/Pika)
+
+Rhino 8 / Grasshopper components for placing building-mounted PV panels, evaluating solar exposure and DC generation, selecting a layout, and estimating inverter AC output.
+
+## Integrated PV + household build (2026-11-16)
+
+Remaining capacity, reordered/per-panel AC outputs, selected exposure maps and household/ResStock are available together. See [installation, validation and migration notes](docs/INTEGRATION-20261116.md) and [household workflow](docs/HOUSEHOLD_WORKFLOW.md). The runtime is installed locally outside iCloud; source remains in this repository. Existing definitions keep compatibility components; place new instances for the added ports.
 
 ## Start here
 
-- **Geometry workflow:** open [Start_Here.3dm](examples/geometry/Start_Here.3dm), keeping millimeters, then [Geometry_Workflow.gh](examples/geometry/Geometry_Workflow.gh). Baseline: **6 panels, 10.005996 m²**.
-- **Solar workflow (experimental):** [Solar_Workflow.gh](examples/solar/Solar_Workflow.gh). Its embedded weather is synthetic; replace it with real EPW inputs for research.
-- **Install:** Rhino 8.27+ for Mac, Package Manager, package **Pika** (prereleases only so far; turn on prereleases to see it).
-- [Installation](docs/INSTALLATION.md) · [Current components](docs/COMPONENTS.md) · [Development](docs/DEVELOPMENT.md).
-
-The scripts and practical usability of **Select PV Panel**, **PV Geometry Generator**, and **PV Candidate Layout** have been verified in the tested geometry workflow. The newer solar components are retained as experimental work; they are not part of the separate three-component advisor package.
+- [Layout selection and inverter workflow](docs/LAYOUT_INVERTER_WORKFLOW.md): current ports, connections, product selection, model limitations and migration.
+- [DC / AC workflow](docs/DC-AC-workflow.md): energy calculation and earlier validation records.
+- [Exposure calculation updates](docs/Async-exposure-validation.md): asynchronous calculation and caching.
+- **Pika Templates** component (01 Inputs): click *Pick template…* to insert a connected, editable workflow onto the canvas — **PV Layout**, **PV Generation · through DC**, or **Full Energy & Bill** — optionally with an example 6 × 4 m mounting surface. This replaces the earlier example `.gh` files.
 
 ## Current components
 
-| Component | Role | Status |
-|---|---|---|
-| Select PV Panel | Select a catalog product and supply dimensions/specifications | Script verified; practical usability verified |
-| PV Geometry Generator | Generate a panel template from dimensions | Script verified; practical usability verified |
-| PV Candidate Layout | Arrange panels on one selected planar mounting face, with geometric checks | Script verified; practical usability verified |
-| PV Module Specifications | Group and validate electrical inputs; convert the temperature coefficient to fractional units | Under consideration for removal |
-| PV Solar Conditions | Normalize hourly radiation and prepare sun/sky data | Experimental |
-| PV Solar Exposure | Calculate grid-cell irradiation and panel-average irradiance | Experimental |
-| PV Exposure Map | Display the retained cell grid with a legend | Experimental |
-| PV Electricity | Calculate simplified module DC and array AC output | Experimental |
+| Component | Purpose |
+|---|---|
+| Select PV Panel | Product selection, dimensions and module electrical specifications |
+| PV Geometry Generator | Panel template from dimensions |
+| PV Candidate Layout | Panel placement on a mounting surface |
+| PV Weather | EPW weather and midpoint sun positions for the selected period |
+| PV Energy Calculator | Grid-based direct shading, solar exposure and hourly DC generation |
+| PV Exposure Map | Display cell or panel irradiation |
+| Select PV Layout | Exclude panels strictly below an energy threshold or by ID; preserve original IDs and filtered DC data |
+| PV Layout Snapshot | Capture layout and module specifications; retain them after disconnecting inputs and saving/reopening |
+| Select Inverter | Catalog or custom inverter specifications and preliminary module compatibility screening |
+| PV Electrical Config | Panel-to-MPPT-to-inverter assignment and checks |
+| Compare Inverter Options | Compare supported product configurations using the same hourly DC data and loss assumptions |
+| PV Loss Assumptions | Explicit soiling, DC wiring and AC wiring assumptions |
+| PV AC Calculator | Inverter conversion, per-inverter clipping and delivered AC energy |
 
-PV Module Specifications does not calculate solar exposure or electricity generation. It currently packages and validates module inputs and converts the temperature coefficient from percent to a fraction. Its removal is being considered to simplify the workflow.
+## Main workflow
 
-You can find C# scripts here: `src/Pika/Components`
+Connect PV Weather, a PV Layout and Module Specifications to PV Energy Calculator. Its Solar Exposure Results feed PV Exposure Map; its DC Results feed Select PV Layout or the AC workflow.
+
+Select PV Layout returns Selected Layout and Selected DC Results. The latter filters existing results; it does not recalculate shading. Capture the selected layout and module specifications with PV Layout Snapshot for an independent starting point. Recalculate exposure/DC when removing or moving panels changes shading.
+
+For manual inverter selection, connect Select Inverter and the same layout/module specifications to PV Electrical Config. Connect Electrical Config and matching DC Results to PV AC Calculator. Alternatively, use Compare Inverter Options and explicitly select a candidate. Reports are explanatory text, not calculation inputs.
+
+## Requirements and calculation method
+
+The current **PV Weather → PV Energy Calculator → PV AC Calculator** workflow does **not require Radiance, Ladybug or Eddy3D**.
+
+- Geometry, shading and electrical calculations run in Rhino/Grasshopper.
+- PV Weather uses an external Python interpreter with [requirements-solar.txt](requirements-solar.txt), including pvlib for EPW parsing and sun positions. See [development setup](docs/DEVELOPMENT.md) and [deployment notes](docs/RELEASING.md).
+- Direct sunlight obstruction is tested with Rhino mesh rays. Diffuse sky is isotropic and ground reflection is uniform; both assume unobstructed views. This is not a Radiance light-transport simulation.
+- DC uses a PVWatts-style model and Faiman temperature estimate. AC uses a generic PVWatts part-load curve, physical-inverter output limits and explicit wiring losses.
+
+The source project targets .NET 8 / RhinoCommon 8.27. The November 12 local build was compiled and tested in Mac Rhino 8 running .NET 10.0.8. Do not assume this binary works in an older runtime or on an untested platform; rebuild against the target runtime when needed.
+
+## Packages and installation
+
+- **Pika repository:** the full development source, documentation and build scripts.
+- **Pika.gha:** the compiled plugin loaded by Grasshopper. Source edits alone do not update this file; rebuild and restart Rhino.
+- **Test_Package_Mac_2026-11-02:** an earlier advisor-review snapshot containing only Select PV Panel, PV Geometry Generator and PV Candidate Layout. Its `PlugInSolarAdvisor.gha` is not the current full Pika plugin.
+- **Pika-layout-inverter-20261112.zip:** the newer local build package with Pika.gha, Python helpers, documentation and a synthetic example. It is not automatically the same version as a published Package Manager release.
+
+Keep Pika.gha and its Python helpers together. A Pika.ghlink points Grasshopper to the build folder. Close Rhino before replacing a loaded build; retain a backup and avoid loading two full Pika versions. Follow the INSTALL.txt accompanying the local package. See [local integration and build audit](docs/INTEGRATION-20261112.md) for the current checkout and installed-link state. [Installation documentation](docs/INSTALLATION.md) also describes the earlier distribution setup.
+
+## Legacy compatibility
+
+Hidden PV Solar Conditions / PV Solar Exposure / PV Electricity components remain for older GH definitions. Only that older Solar Conditions path invokes Radiance `gendaymtx` and Ladybug sky-patch definitions. These are **legacy-only dependencies**, not requirements for the current energy workflow. Its [historical workflow documentation](docs/SOLAR_WORKFLOW.md) is retained for old files.
+
+The old Select Inverter and PV Electrical Config identities are also retained. Place their new toolbar versions to use the new ports and multi-input inverter workflow. Compatibility code has not been deleted merely to simplify the README.
+
+## Modeling boundaries and validation
+
+This is a preliminary simulation tool, not an installation design certificate. Current AC simulation supports one panel per independent microinverter MPPT. Shared-string mismatch, bypass-diode behavior, detailed time-varying electrical constraints, battery sizing, household demand and grid approval are outside this workflow. Product screening is at STC; temperature extremes and manufacturer-specific behavior require further checks. Unknown partial-input operation and efficiency proxies are reported explicitly.
+
+The November 12 validation passed 138 layout/inverter checks and 43 geometry checks. These cover data identity, strict threshold behavior, snapshot persistence, connection rejection, clipping, energy bookkeeping and comparison invalidation. They do not establish field accuracy. Run [the focused check runner](scripts/run_layout_inverter_checks.py) in Rhino Python 3 with Grasshopper started. The synthetic test fixtures are not measured or annual validation datasets.
 
 ## Repository map
 
-```text
-src/Pika/
-  Components/Inputs/       product selection and module specifications
-  Components/Geometry/     geometry generator and candidate layout
-  Components/Performance/  current solar conditions, exposure, map and electricity
-  Core/                    shared placement engine and Python process helper
-  Data/                    typed data, catalog and data-tree helpers
-  UI/                      product dropdown interface
-  Assets/                  required icons and editable SVG originals
-  PluginInfo.cs            library identity and icon loading
-  Pika.csproj       build project
-python/                    current Solar Conditions backend only
-scripts/                   build helpers
-examples/geometry/         current three-component main-plugin example
-examples/solar/            current experimental solar example
-docs/                      current usage and development instructions
-tests/                     current C# and Python tests; portable sky fixture
-references/                source panel datasheet
-requirements-solar.txt     optional solar-backend Python dependencies
-```
+- `src/Pika/`: component implementations, calculation engines, typed data, catalog and UI.
+- `python/`: weather bridge and retained legacy sky backend.
+- `scripts/`: setup, build and check runners.
+- `docs/`: workflow descriptions and validation history.
+- `tests/`: source checks and fixtures.
+- `build/`, `dist/`, `.venv/`: local generated outputs/environments; ignored by Git.
 
-`build/` and `.venv/` are local, ignored outputs. They are not source files to select in GitHub Desktop. Old component versions and their examples are no longer mixed with current source; an external backup was made before cleanup. See [cleanup notes](docs/CLEANUP.md).
+A project license has not been selected here; public source availability alone does not establish reuse permissions.
 
-## Requirements
+## Snapshot and generation graph update
 
-The geometry workflow runs directly in Rhino/Grasshopper; no external Python environment, Ladybug, Eddy3D or Radiance is needed for those three components.
-
-The experimental Solar Conditions component additionally uses a local Python environment, the packages in `requirements-solar.txt`, installed Ladybug patch definitions and Radiance `gendaymtx`. See [solar workflow](docs/SOLAR_WORKFLOW.md).
-
-The project targets .NET 8 and RhinoCommon 8.27 (the minimum supported Rhino 8 for Mac). Earlier local builds were verified in Rhino 8.36 for macOS on .NET 10.0.8; the .NET 8 build loads all eight components in Rhino 8.32, but its example workflows and full checks have not yet been run. Use the in-Rhino build helper to compile against the running Rhino runtime, or the SDK project. Other runtime/platform combinations are not implied to have been tested.
-
-## Modeling boundaries
-
-Candidate Layout tests geometric placement, not energy performance or installation engineering. Panel analysis area is full rectangular front area. Solar Exposure retains local cell irradiation but uses panel-average hourly irradiance for Electricity. The electrical model assumes independent module maximum-power operation with a common inverter; shared-string mismatch and bypass diodes are not modeled. Additional Shading Geometry keeps its existing geometric-blocking behavior; no new tree/transmission model is included.
-
-Household savings and automatic design search are not implemented. A public repository also needs an explicit license before being presented as a reusable open-source release; a project license has not been selected here.
+See [capture controls, panel AC data and PV Generation Graph](docs/GENERATION-GRAPH.md) for installation and usage. Restart Rhino and place new component instances to use the updated ports.

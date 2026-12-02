@@ -22,7 +22,7 @@ internal sealed class PvExposureSnapshot {
         }
     };
 }
-public sealed partial class PvEnergyCalculatorComponent {
+public partial class PvEnergyCalculatorComponent {
     sealed class ExposureJob {
         public string Key; public CancellationTokenSource Cancel=new CancellationTokenSource();
         public Task<PvExposureResult> Work; public DateTime Due;

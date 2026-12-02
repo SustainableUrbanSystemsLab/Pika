@@ -1,0 +1,52 @@
+{
+  "removed_generated_builds": [
+    {
+      "path": "build/pika-20261111-183741-2961884e",
+      "files": 3,
+      "bytes": 276316
+    },
+    {
+      "path": "build/pika-20261111-183401-076e7808",
+      "files": 3,
+      "bytes": 268636
+    },
+    {
+      "path": "build/pika-20261111-183343-599ada45",
+      "files": 3,
+      "bytes": 268124
+    },
+    {
+      "path": "build/pika-20261111-183149-a4a6de2a",
+      "files": 3,
+      "bytes": 268124
+    },
+    {
+      "path": "build/pika-20261111-183421-522b8b67",
+      "files": 3,
+      "bytes": 268636
+    },
+    {
+      "path": "build/pika-20261111-183058-50aa39c4",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "path": "build/pika-20261111-182901-57cb1c22",
+      "files": 3,
+      "bytes": 258908
+    },
+    {
+      "path": "build/pika-20261112-091416-948ea8a9",
+      "files": 3,
+      "bytes": 276828
+    }
+  ],
+  "preserved": [
+    "November 2 advisor Test Package (folder and ZIP)",
+    "Latest production build and release package",
+    "Latest verification assembly and test source",
+    "Current Rhino-linked original build",
+    "Both layout examples: contents differ",
+    "Legacy compatibility source"
+  ]
+}

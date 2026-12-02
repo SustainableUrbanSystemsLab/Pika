@@ -8,12 +8,12 @@ using Rhino.Geometry;
 namespace PlugInSolar {
 /// <summary>Creates a rectangular panel template centered on World XY.</summary>
 public class PvGeometryGeneratorComponent : GH_Component {
-    public PvGeometryGeneratorComponent() : base("PV Geometry Generator", "PV Geometry",
+    public PvGeometryGeneratorComponent() : base("Pika Build PV Panel", "PV Geometry",
         "Create a rectangular PV panel. Dimensions are in meters; geometry uses Rhino document units. The front face is centered on World XY and faces +Z, with thickness extending along -Z. PV Candidate Layout sets installation position and tilt. Required input: Panel Dimensions from Select PV Panel.",
-        "Pika", "01 Geometry") { }
+        "Pika", "02 Geometry") { }
 
     public override Guid ComponentGuid => new Guid("ea5781f2-b109-4bf3-a1aa-06f788ba2acb");
-    protected override Bitmap Icon => Assets.Icon("panel_orientation");
+    protected override Bitmap Icon => Assets.Icon("02_Pika_Build_PV_Panel");
 
     protected override void RegisterInputParams(GH_InputParamManager p) {
         p.AddGenericParameter("Panel Dimensions", "Dims", "Required grouped width, height and thickness in meters from Select PV Panel.", GH_ParamAccess.item);

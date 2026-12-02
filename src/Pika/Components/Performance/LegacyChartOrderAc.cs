@@ -1,0 +1,1 @@
+using System;using Grasshopper.Kernel;namespace PlugInSolar {public sealed class LegacyChartOrderAcComponent:PvAcCalculatorComponent {public override Guid ComponentGuid=>new Guid("a99eb84a-e3dd-46eb-a97f-56ae08fd2209");public override GH_Exposure Exposure=>GH_Exposure.hidden;protected override bool ReorderedOutputs=>false;}}

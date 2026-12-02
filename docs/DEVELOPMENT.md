@@ -10,7 +10,7 @@ Main component GUIDs are unchanged for the retained components. The obsolete ori
 
 1. Start Rhino 8 and Grasshopper.
 2. In Rhino's ScriptEditor open the saved `scripts/build_in_rhino.py` file as Python 3 and run it.
-3. It compiles the current C# tree using Rhino's bundled compiler and copies the two Python helper files to `build/grasshopper/`.
+3. It compiles the current C# tree using Rhino's bundled compiler and copies the two Python helper files to a unique `build/pika-<timestamp>-<id>/` folder.
 4. Restart Rhino before testing a replacement of an already loaded library.
 
 This method needs no external Python packages for compilation. The experimental Solar Conditions **runtime** still needs the dependencies below.
@@ -23,7 +23,7 @@ The in-Rhino compiler follows the running Rhino runtime. The SDK project targets
 
 ## Optional solar runtime
 
-Run `scripts/setup_python.sh` with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed. It creates the repository `.venv` with Python 3.11 when needed and installs the pinned dependencies from `requirements-solar.txt`. It reuses an existing `.venv`. `scripts/build_plugin.sh` uses this setup when uv is available and falls back to venv and pip. Ladybug Python definitions and Radiance `gendaymtx` are also needed by Solar Conditions. Its process helper locates the repository by the fixed `build/grasshopper` output layout; keep that layout intact.
+Run `scripts/setup_python.sh` with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed. It creates the repository `.venv` with Python 3.11 when needed and installs the pinned dependencies from `requirements-solar.txt`. It reuses an existing `.venv`. `scripts/build_plugin.sh` uses this setup when uv is available and falls back to venv and pip. Only the legacy Solar Conditions component needs Ladybug Python definitions and Radiance `gendaymtx`; the current PV Weather / PV Energy Calculator workflow does not. Its process helper locates the repository two directories above the assembly folder (for example, `build/grasshopper/` or `build/pika-<timestamp>-<id>/`). For other layouts, set `SOLAR_PYTHON` explicitly.
 
 The old editable `plug_in_solar` Python package is no longer used by the current components. An existing local environment may still contain its old editable registration, but no current code imports it. Do not upload `.venv` to GitHub.
 
@@ -42,4 +42,4 @@ The old editable `plug_in_solar` Python package is no longer used by the current
 
 Review all additions, modifications and deletions in GitHub Desktop, then commit and push when ready. This cleanup changes the local working folder only; it does not create commits or push anything automatically.
 
-Source, current examples/docs/tests and references belong in Git. Local builds, environments, cache files, absolute-path `.ghlink` files and private backups are ignored. The advisor ZIP is a separate delivery artifact outside this repository.
+Source, current docs/tests and references belong in Git. Local builds, environments, cache files, absolute-path `.ghlink` files and private backups are ignored. The advisor ZIP is a separate delivery artifact outside this repository.

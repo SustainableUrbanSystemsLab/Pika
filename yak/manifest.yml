@@ -4,7 +4,7 @@ version: 1.0.0
 authors:
 - Gayeon Lee
 - Patrick Kastner
-description: Rhino 8 / Grasshopper components for selecting PV panels, generating panel geometry and arranging candidate PV layouts on building faces, plus an experimental solar-exposure and electricity workflow. Rhino 8 for Mac.
+description: Rhino 8 / Grasshopper components for building-mounted PV, from panel selection and layout to shading-aware solar exposure, DC and inverter AC energy, household energy balance and electricity bills. Includes ready-made workflow templates. Rhino 8 for Mac.
 url: https://github.com/SustainableUrbanSystemsLab/Pika
 icon: icon.png
 keywords:

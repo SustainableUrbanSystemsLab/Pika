@@ -28,9 +28,9 @@ public sealed class PvCandidateLayoutData : GH_Goo<PvLayoutBundle> {
     public PvCandidateLayoutData() { }
     public PvCandidateLayoutData(PvLayoutBundle b){Value=b;}
     public override bool IsValid=>Value?.Layout!=null&&Value.Layout.Panels.Count==Value.Layout.Faces.Count&&Value.Layout.Panels.Count==Value.Layout.Ids.Count;
-    public override string TypeName=>"PV Candidate Layout";
-    public override string TypeDescription=>"Candidate geometry, panel IDs, units and collision/shading context";
-    public override string ToString()=>IsValid?$"PV candidate layout: {Value.Layout.Panels.Count} panels":"Invalid PV layout";
+    public override string TypeName=>"PV Layout";
+    public override string TypeDescription=>"Candidate, selected or captured geometry, original panel IDs, units and collision/shading context";
+    public override string ToString()=>IsValid?$"PV layout: {Value.Layout.Panels.Count} panels":"Invalid PV layout";
     public override IGH_Goo Duplicate(){if(!IsValid)return new PvCandidateLayoutData();var s=Value.Layout;var r=new PvLayoutResult{AreaM2=s.AreaM2,MountNormal=s.MountNormal,SurfaceType=s.SurfaceType,Tried=s.Tried,BoundaryRejected=s.BoundaryRejected,ContextRejected=s.ContextRejected,Limited=s.Limited};r.Panels.AddRange(s.Panels.Select(b=>b.DuplicateBrep()));r.Faces.AddRange(s.Faces.Select(b=>b.DuplicateBrep()));r.Frames.AddRange(s.Frames);r.Normals.AddRange(s.Normals);r.Positions.AddRange(s.Positions);r.Ids.AddRange(s.Ids);r.Notes.AddRange(s.Notes);return new PvCandidateLayoutData(new PvLayoutBundle{Layout=r,Units=Value.Units,Tolerance=Value.Tolerance,Context=Value.Context.Select(b=>b.DuplicateBrep()).ToList()});}
     public override bool Write(GH_IO.Serialization.GH_IWriter w){
         if(!IsValid)return false;w.SetInt32("units",(int)Value.Units);w.SetDouble("tolerance",Value.Tolerance);w.SetDouble("area",Value.Layout.AreaM2);w.SetInt32("count",Value.Layout.Panels.Count);w.SetInt32("contextCount",Value.Context.Count);
@@ -44,6 +44,7 @@ public sealed class PvCandidateLayoutData : GH_Goo<PvLayoutBundle> {
     }
 }
 public sealed class PvExposureResult {
+    public string LayoutSignature {get;set;}
     public string[] Ids {get;set;}
     public string[] Timestamps {get;set;}
     public double StepHours {get;set;}
